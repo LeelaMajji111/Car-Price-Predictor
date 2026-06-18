@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+   <link rel="stylesheet" href="static/css/style.css">
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.rtl.min.css" integrity="sha384-CfCrinSRH2IR6a4e6fy2q6ioOX7O6Mtm1L9vRvFZ1trBncWmMePhzvafv7oIcWiW" crossorigin="anonymous">
+
+    <title>CarPredictor</title>
+  </head>
+  <body class="bg-dark">
+  <div class="fluid-container">
+      <div class="row">
+          <div class="card mt-50" style="width:100%;height=100%">
+              <div class="card-header">
+                <div class="col-12" style="text-align:center">
+                    <h1>Welcome to Car Price Predictor</h1>
+                </div>
+              </div>
+              <div class="card-body">
+                  <form method="post"  action="/predict" accept-charset="utf-8">
+                  <div class="col-10 form-group" style="text-align:center">
+                      <label><b>:Select Company</b></label>
+                      <select class="selectpicker form-control" id="company" name="company" required="1" onchange="load_car_models(this.id,'car_model')">
+                          {% for company in companies %}
+                          <option value="{{ company }}">{{ company}}</option>
+                          {% endfor %}
+                      </select>
+                  </div>
+              <div class="col-10 form-group" style="text-align:center">
+                      <label><b>:Select CarModel</b></label>
+                      <select class="selectpicker form-control" id="car_model" name="car_model" required="1">
+                            
+                      </select>
+                  </div>
+
+
+              <div class="col-10 form-group" style="text-align:center">
+                      <label><b>:Select year Of Purchase</b></label>
+                      <select class="selectpicker form-control" id="year" name="year" required="1">
+                          {% for year in years %}
+                          <option value="{{ year }}">{{ year}}</option>
+                          {% endfor %}
+
+                      </select>
+                  </div>
+              <div class="col-10 form-group" style="text-align:center">
+                      <label><b>:Select Fuel Type</b></label>
+                      <select class="selectpicker form-control" id="fuel_type" name="fuel_type" required="1">
+                          {% for fuel_type in fuel_types %}
+                          <option value="{{ fuel_type }}">{{ fuel_type}}</option>
+                          {% endfor %}
+                      </select>
+                  </div>
+
+               <div class="col-10 form-group" style="text-align:center">
+                      <label><b>:Enter no of Kilometeres Trvalled</b></label>
+                      <input class="form-control" type="text" id="kilo_driven" name="kilo_driven" placeholder="Enter no of kms travelled" style="text-align:center>
+                  </div>
+
+                  <div class="col-10 form-group" style="text-align:center">
+                    <button type="submit" class="btn btn-primary form-control">Predict Price</button>
+                  </div>
+
+
+
+
+
+              </form>
+                  <br>
+                  <div class="row">
+                      <div class="col-12" style="text-align:center">
+                          <h3 span id="prediction">{{prediction_text}}</h3>
+                      </div>
+                  </div>
+
+
+
+
+              </div>
+          </div>
+      </div>
+  </div>
+
+  <script>
+      function load_car_models(company_id,car_model_id)
+      {
+        var company=document.getElementById(company_id);
+        var car_model=document.getElementById(car_model_id);
+        car_model.innerHTML="";
+        {% for company in companies %}
+
+         if(company.value=="{{company}}")
+         {
+
+          {% for model in car_models %}
+
+            {% if company in model %}
+
+               var newoption=document.createElement("option");
+               newoption.value="{{model}}";
+               newoption.innerHTML="{{model}}";
+               car_model.options.add(newoption);
+
+            {% endif %}
+
+         {% endfor %}
+         }
+
+        {% endfor %}
+
+
+      }
+
+
+      <!--to not go to another page(after clicking prediction)-->
+      function form_handler(event)
+      {
+      event.preventDefault();}
+
+      function send_data(){
+      document.querySelector("form").addEventListener("submit",form_handler)
+
+
+      var fd=new FormData(document.querySelector("form"));
+
+      var xhr=new XMLHttpRequest();
+      xhr.open("POST",'\predict',true);
+      document.getElementById("prediction").innerHTML="...Wait!Predicting Price";
+
+      xhr.onreadystatechange=function(){
+        if(xhr.readyState==XMLHttpRequest.DONE)
+        {
+        document.getElementById("prediction").innerHTML="Prediction:Rs."+xhr.responseText;
+
+        }
+
+      }
+
+
+      xhr.onload=function(){};
+      xhr.send(fd)
+
+
+
+      }
+
+
+  </script>
+
+
+    <!-- Optional JavaScript; choose one of the two! -->
+
+    <!-- Option 1: Bootstrap Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+
+    <!-- Option 2: Separate Popper and Bootstrap JS -->
+    <!--
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.8/dist/umd/popper.min.js" integrity="sha384-I7E8VVD/ismYTF4hNIPjVp/Zjvgyol6VFvRkX/vR+Vc4jQkC+hVqc2pM8ODewa9r" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.min.js" integrity="sha384-G/EV+4j2dNv+tEPo3++6LCgdCROaejBqfUeNjuKAiuXbjrxilcCdDz6ZAVfHWe1Y" crossorigin="anonymous"></script>
+    -->
+  </body>
+</html>
+
+
+
+
+
+
+
