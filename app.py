@@ -27,4 +27,4 @@ def predict():
 
     return render_template("Iindex.html",prediction_text="Predicted Price:Rs{:.2f}".format(prediction[0]))
 if __name__=="__main__":
-    a.run(debug=True)
+    a.run
